@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    container_name: pki-2fa-service
+    ports:
+      - "8080:8080"
+    volumes:
+      - seed-data:/data
+      - cron-output:/cron
+      # Mount keys for local development ease, though they are copied in build too.
+      # Mounting ensures we use the latest if changed without rebuild.
+      - ./student_private.pem:/app/student_private.pem:ro
+      - ./student_public.pem:/app/student_public.pem:ro
+      # Instructor key if available
+      # - ./instructor_public.pem:/app/instructor_public.pem:ro
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+
+volumes:
+  seed-data:
+  cron-output:

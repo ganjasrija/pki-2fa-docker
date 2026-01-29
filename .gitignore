@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+encrypted_seed.txt
+venv/
+.DS_Store
